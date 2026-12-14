@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tetris_game/piece.dart';
 import 'package:tetris_game/pixel.dart';
 import 'package:tetris_game/values.dart';
@@ -25,12 +25,23 @@ class _GameBoardState extends State<GameBoard> {
 
   //game over status
   bool gameOver = false;
+
+  // The game loop timer is kept so it can be cancelled when the board goes away;
+  // otherwise it keeps firing setState on a disposed state.
+  Timer? _gameLoopTimer;
+
   @override
   void initState() {
     super.initState();
 
     //start game when app starts
     startGame();
+  }
+
+  @override
+  void dispose() {
+    _gameLoopTimer?.cancel();
+    super.dispose();
   }
 
   void startGame() {
@@ -43,7 +54,8 @@ class _GameBoardState extends State<GameBoard> {
 
 //Gmae Loop
   void gameLoop(Duration frameRate) {
-    Timer.periodic(
+    _gameLoopTimer?.cancel();
+    _gameLoopTimer = Timer.periodic(
       frameRate,
       (timer) {
         setState(() {

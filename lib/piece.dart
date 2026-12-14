@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tetris_game/board.dart';
 import 'package:tetris_game/values.dart';
 
@@ -73,7 +73,6 @@ class Piece {
           -15,
         ];
         break;
-      default:
     }
   }
 
@@ -95,7 +94,6 @@ class Piece {
           position[i] += 1;
         }
         break;
-      default:
     }
   }
 
@@ -553,7 +551,6 @@ class Piece {
             break;
         }
         break;
-      default:
     }
   }
 

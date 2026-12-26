@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:tetris_game/line_clear.dart';
 import 'package:tetris_game/piece.dart';
 import 'package:tetris_game/pixel.dart';
 import 'package:tetris_game/values.dart';
@@ -59,15 +60,13 @@ class _GameBoardState extends State<GameBoard> {
       frameRate,
       (timer) {
         setState(() {
-          //Clear Lines
-          clearLines();
-          //check landing
           checkLanding();
 
           //check if game is over
           if (gameOver == true) {
             timer.cancel();
             showGameOverDialog();
+            return;
           }
 
           //Move current piece down
@@ -158,7 +157,9 @@ class _GameBoardState extends State<GameBoard> {
         }
       }
 
-      //once landed , create the next piece
+      currentScore += clearFullRows(gameBoard);
+
+      // Spawn against the compacted board.
       createNewPiece();
     }
   }
@@ -217,38 +218,6 @@ class _GameBoardState extends State<GameBoard> {
     setState(() {
       currentPiece.rotatePiece();
     });
-  }
-
-  //Clear Lines
-  void clearLines() {
-    //step 1 : Loop through each row of the game board from bottom to top
-
-    for (int row = colLength - 1; row >= 0; row--) {
-      //step 2 : Initialize a variable to track if the row is full
-      bool rowIsFull = true;
-
-      //step 3 :check if the row is full (all columns in the row are filled with pieces)
-      for (int col = 0; col < rowLength; col++) {
-        //if there's an empty column, set rowIsFull to false and break the loop
-        if (gameBoard[row][col] == null) {
-          rowIsFull = false;
-          break;
-        }
-      }
-      //step 4 :if the row is full, clear the row and shift rows down
-      if (rowIsFull) {
-        //step 5 : move all rows above the cleared row down by one position
-        for (int r = row; r > 0; r--) {
-          //copy the above row to the current row
-          gameBoard[r] = List.from(gameBoard[r - 1]);
-        }
-        //step 6 : set the top row to empty
-        gameBoard[0] = List.generate(row, (index) => null);
-
-        //step 7 : Increase the score
-        currentScore++;
-      }
-    }
   }
 
   //Game Over Method

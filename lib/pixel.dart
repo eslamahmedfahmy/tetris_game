@@ -1,14 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
-// ignore: must_be_immutable
 class Pixel extends StatelessWidget {
   
-  Pixel({
+  const Pixel({
     super.key,
     required this.color,
   });
-  // ignore: prefer_typing_uninitialized_variables
-  var color;
+
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
